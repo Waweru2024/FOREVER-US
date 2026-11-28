@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10090c">
+<title>FOREVER US | Our Love Story</title>
+<style>
+:root {
+  --black:#10090c;
+  --wine:#35101f;
+  --gold:#d9b879;
+  --lightgold:#f5e5bd;
+  --cream:#fff6e9;
+  --muted:#c9b8b5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--cream);
+  font-family:Georgia,'Times New Roman',serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#542337 0%,transparent 48%),
+    linear-gradient(145deg,#10090c,#1c0d14 55%,#090709);
+  overflow-x:hidden
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(920px,92%);margin:auto;padding:35px 0 65px;position:relative;z-index:1}
+.panel{
+  background:linear-gradient(145deg,rgba(45,19,30,.96),rgba(13,10,13,.97));
+  border:1px solid #d9b87955;border-radius:24px;
+  box-shadow:0 24px 80px #0009,0 0 35px #d9b87912;
+  padding:clamp(22px,5vw,52px);text-align:center
+}
+.eyebrow{
+  color:var(--gold);font:10px Arial,sans-serif;
+  letter-spacing:.32em;text-transform:uppercase
+}
+h1{
+  color:var(--lightgold);font-size:clamp(43px,10vw,82px);
+  font-weight:normal;line-height:1.05;margin:17px 0;
+  text-shadow:0 0 30px #d9b87935
+}
+h2{color:var(--lightgold);font-size:clamp(27px,6vw,39px);font-weight:normal;margin:12px 0}
+h3{color:var(--gold);font-weight:normal}
+p{color:#eadbd7;line-height:1.9}
+.small{font:12px/1.7 Arial,sans-serif;color:var(--muted)}
+.gold{color:var(--gold)}
+.heart{color:#e8b9a9;font-size:27px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.18);text-shadow:0 0 25px #e8b9a9}}
+input{
+  width:min(100%,360px);padding:15px 18px;margin:15px 0;
+  border-radius:30px;border:1px solid #d9b87988;
+  background:#10090c;color:white;text-align:center;outline:none
+}
+input:focus{box-shadow:0 0 0 3px #d9b87922}
+.btn{
+  border:1px solid #f1d69b;border-radius:30px;padding:13px 25px;
+  background:linear-gradient(110deg,#a8793e,#f1d69b,#b58b50);
+  color:#21130d;font-weight:bold;box-shadow:0 8px 28px #d9b87925
+}
+.btn.secondary{background:#29151d;color:var(--lightgold);border-color:#d9b87988;box-shadow:none}
+.btn:active{transform:scale(.98)}
+#error{min-height:22px;color:#f1a8a8;font:13px Arial,sans-serif}
+#lovePage{display:none}
+.hero{padding-top:15px}
+.photo{
+  width:100%;max-height:620px;object-fit:cover;object-position:center 40%;
+  border:1px solid #d9b87999;border-radius:18px;
+  box-shadow:0 15px 45px #0009;margin:20px 0
+}
+.message{max-width:690px;margin:25px auto;font-size:clamp(17px,2.7vw,21px)}
+.message p{margin:17px 0}
+.section{margin:45px 0 0;padding-top:28px;border-top:1px solid #d9b87938}
+.counter{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin:25px 0
+}
+.time{
+  background:#120c10;border:1px solid #d9b87955;
+  border-radius:14px;padding:16px 5px
+}
+.time strong{display:block;color:var(--lightgold);font-size:clamp(22px,5vw,34px);font-weight:normal}
+.time span{display:block;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:7px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.surprise{
+  display:none;margin:22px auto;padding:22px;max-width:620px;
+  border:1px solid #d9b87966;border-radius:18px;
+  background:linear-gradient(145deg,#321522,#160e12)
+}
+.surprise p{font-size:19px}
+hr{border:0;border-top:1px solid #d9b87955;max-width:170px;margin:28px auto}
+footer{margin-top:40px;color:#a99691;font:11px Arial,sans-serif}
+.float{
+  position:fixed;top:110vh;color:#d9b879;opacity:0;
+  pointer-events:none;animation:rise linear infinite;z-index:0
+}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.35}100%{transform:translateY(-125vh) rotate(45deg);opacity:0}}
+@media(max-width:480px){.counter{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="panel" id="gate">
+    <div class="eyebrow">A private little universe for two hearts</div>
+    <div class="heart">♥</div>
+    <h1>Forever Us</h1>
+    <p>Some stories are written in the stars.<br>
+    The most beautiful ones are written by two hearts.</p>
+    <p class="small">A little surprise is waiting for you.<br>Enter your special key to open it.</p>
+    <form id="unlockForm">
+      <input id="password" type="password" placeholder="Enter your love key"
+       autocomplete="off" aria-label="Love key" required>
+      <br><button class="btn" type="submit">Unlock our story ♥</button>
+    </form>
+    <div id="error" role="status" aria-live="polite"></div>
+    <div class="small gold">Made with love · Est. 2025</div>
+  </main>
+
+  <main class="panel" id="lovePage">
+    <div class="hero">
+      <div class="eyebrow">A love story written in two hearts</div>
+      <div class="heart">♥</div>
+      <h1>Forever Us</h1>
+      <p class="gold">A thousand moments. One beautiful journey.</p>
+      <h2>For Cate</h2>
+      <p class="small">To my favourite person, and to the memories still waiting for us.</p>
+      <img class="photo" src="assets/couple.jpg"
+       alt="A cherished photograph of the couple together">
+    </div>
+
+    <section class="message">
+      <h2>My Cate,</h2>
+      <p>Every love story is special, but ours is the one I will always treasure.
+      Your smile brings light to ordinary days, and every moment beside you
+      becomes a memory worth keeping.</p>
+      <p>Through every season, every laugh and every challenge, may we keep
+      choosing each other. May our love grow stronger, our friendship grow
+      deeper, and our story keep unfolding.</p>
+      <p>Today, tomorrow and in all the days still to come — it's you and me.</p>
+      <p class="gold"><strong>Forever us. ♥</strong></p>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">The beginning of our story</div>
+      <h2>Our Time Together</h2>
+      <p class="small">Since 20 November 2025</p>
+      <div class="counter" aria-live="off">
+        <div class="time"><strong id="years">0</strong><span>Years</span></div>
+        <div class="time"><strong id="months">0</strong><span>Months</span></div>
+        <div class="time"><strong id="days">0</strong><span>Days</span></div>
+        <div class="time"><strong id="hours">0</strong><span>Hours</span></div>
+        <div class="time"><strong id="minutes">0</strong><span>Minutes</span></div>
+        <div class="time"><strong id="seconds">0</strong><span>Seconds</span></div>
+      </div>
+      <p class="small">Every second is another page in our story.</p>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">A melody for two hearts</div>
+      <h2>Our Song</h2>
+      <p class="small">“Somebody's Daughter” — Ywaya Tajiri</p>
+      <audio id="song" preload="metadata" loop>
+        <source src="assets/romantic-rnb-converted.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+      <div class="controls">
+        <button class="btn" id="playBtn" type="button">▶ Play music</button>
+        <button class="btn secondary" id="pauseBtn" type="button">Ⅱ Pause</button>
+      </div>
+      <p id="musicStatus" class="small" aria-live="polite">Tap Play music to hear your song.</p>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">A little secret from the heart</div>
+      <h2>One More Thing...</h2>
+      <p class="small">Some words deserve their own special moment.</p>
+      <button class="btn" id="surpriseBtn" type="button">Open your surprise ♥</button>
+      <div class="surprise" id="surprise">
+        <div class="heart">♥</div>
+        <h2>My favourite chapter is us.</h2>
+        <p>No matter how many pages life gives us, I hope we keep writing
+        them side by side. You are loved, today and always.</p>
+        <p class="gold">With all my heart. Forever us. ♥</p>
+      </div>
+    </section>
+
+    <footer>
+      <hr>
+      Designed with love · FOREVER US<br>
+      <span class="gold">20 November 2025</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+const gate=document.getElementById('gate');
+const lovePage=document.getElementById('lovePage');
+const form=document.getElementById('unlockForm');
+const password=document.getElementById('password');
+const error=document.getElementById('error');
+const song=document.getElementById('song');
+const musicStatus=document.getElementById('musicStatus');
+
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(password.value.trim()==='C&M LOVE'){
+    gate.style.display='none';
+    lovePage.style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+    updateCounter();
+  }else{
+    error.textContent='That key does not match. Try again, sweetheart.';
+    password.select();
+  }
+});
+
+document.getElementById('playBtn').addEventListener('click',async()=>{
+  try{
+    await song.play();
+    musicStatus.textContent='Now playing your song ♥';
+  }catch(e){
+    musicStatus.textContent='Could not play the song. Check the audio file.';
+  }
+});
+document.getElementById('pauseBtn').addEventListener('click',()=>{
+  song.pause();
+  musicStatus.textContent='Music paused.';
+});
+song.addEventListener('ended',()=>{musicStatus.textContent='Your song has ended.';});
+
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+  const surprise=document.getElementById('surprise');
+  surprise.style.display=surprise.style.display==='block'?'none':'block';
+  document.getElementById('surpriseBtn').textContent=
+    surprise.style.display==='block'?'Close surprise':'Open your surprise ♥';
+});
+
+function updateCounter(){
+  const start=new Date(2025,10,20,0,0,0);
+  const now=new Date();
+  if(now<start)return;
+  let years=now.getFullYear()-start.getFullYear();
+  let anchor=new Date(start);
+  anchor.setFullYear(start.getFullYear()+years);
+  if(anchor>now){years--;anchor=new Date(start);anchor.setFullYear(start.getFullYear()+years);}
+  let months=(now.getFullYear()-anchor.getFullYear())*12+
+             now.getMonth()-anchor.getMonth();
+  let monthAnchor=new Date(anchor);
+  monthAnchor.setMonth(anchor.getMonth()+months);
+  if(monthAnchor>now){months--;monthAnchor=new Date(anchor);monthAnchor.setMonth(anchor.getMonth()+months);}
+  const remainder=Math.max(0,now-monthAnchor);
+  const days=Math.floor(remainder/86400000);
+  const hours=Math.floor(remainder%86400000/3600000);
+  const minutes=Math.floor(remainder%3600000/60000);
+  const seconds=Math.floor(remainder%60000/1000);
+  document.getElementById('years').textContent=years;
+  document.getElementById('months').textContent=months;
+  document.getElementById('days').textContent=days;
+  document.getElementById('hours').textContent=hours;
+  document.getElementById('minutes').textContent=minutes;
+  document.getElementById('seconds').textContent=seconds;
+}
+setInterval(updateCounter,1000);
+
+for(let i=0;i<16;i++){
+  const petal=document.createElement('span');
+  petal.className='float';
+  petal.textContent=i%2?'✦':'♥';
+  petal.style.left=(Math.random()*100)+'%';
+  petal.style.animationDuration=(9+Math.random()*10)+'s';
+  petal.style.animationDelay=(Math.random()*12)+'s';
+  petal.style.fontSize=(12+Math.random()*15)+'px';
+  document.body.appendChild(petal);
+}
+</script>
+</body>
+</html>
